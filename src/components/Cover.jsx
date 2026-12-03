@@ -1,12 +1,12 @@
 import { hueFromText } from "../utils/format.js";
 
 const FESTIVE_GRADIENTS = [
-  "linear-gradient(135deg, #d88b28, #8f1d2c)",
-  "linear-gradient(135deg, #9a2444, #3d1852)",
-  "linear-gradient(135deg, #c9303e, #6d2049)",
-  "linear-gradient(135deg, #1d7a46, #8c5319)",
-  "linear-gradient(135deg, #c47922, #4d195e)",
-  "linear-gradient(135deg, #a62639, #d4882a)",
+  "linear-gradient(135deg, #c81e37, #7a1020)",
+  "linear-gradient(135deg, #1b7f46, #0f4d2a)",
+  "linear-gradient(135deg, #e5b23c, #a86c14)",
+  "linear-gradient(135deg, #c81e37, #1b7f46)",
+  "linear-gradient(135deg, #1b7f46, #d49b2a)",
+  "linear-gradient(135deg, #b81d33, #d99b26)",
 ];
 
 // Portada generada
