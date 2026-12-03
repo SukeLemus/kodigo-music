@@ -11,6 +11,7 @@ export default function Home({ songs, player, onToggleFavorite }) {
     <>
       <section className="hero">
         <div className="hero-text">
+          <span className="festive-badge">🎄 Especial Navideño</span>
           <h1>Pon play a lo que te mueve.</h1>
           <p>
             Guarda tus canciones, márcalas como favoritas y arma tu biblioteca. Todo queda en tu

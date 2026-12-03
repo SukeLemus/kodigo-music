@@ -13,7 +13,7 @@ npm run build      # genera la carpeta dist/
 ## Qué incluye
 
 - **Rutas** (react-router-dom): `/` Inicio, `/biblioteca` Biblioteca y una página 404.
-- **Componentes reutilizables**: `SongCard`, `FormField`, `Cover`, `Vinyl`, `Navbar`, `PlayerBar`, `Snowfall`.
+- **Componentes reutilizables**: `SongCard`, `FormField`, `Cover`, `Vinyl`, `Navbar`, `PlayerBar`, `Snowfall`, `HolidayLights`.
 - **Estado**: `useState` (canciones, formulario, filtros) y `useEffect` (guardar en localStorage y reproductor).
 - **Formulario con validaciones**: no permite enviar campos vacíos; duración con formato `m:ss`.
 - **Responsive**: diseño mobile-first con tres puntos de quiebre.

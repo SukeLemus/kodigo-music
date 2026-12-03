@@ -15,16 +15,20 @@ export default function Snowfall() {
     let height = window.innerHeight;
     let animationId = 0;
 
-    const createFlake = (randomY = false) => ({
-      x: Math.random() * width,
-      y: randomY ? Math.random() * height : -10,
-      radius: 1.2 + Math.random() * 2.8,
-      speedY: 0.45 + Math.random() * 1.15,
-      swayAmp: 0.25 + Math.random() * 0.65,
-      swayFreq: 0.008 + Math.random() * 0.015,
-      phase: Math.random() * Math.PI * 2,
-      opacity: 0.25 + Math.random() * 0.55,
-    });
+    const createFlake = (randomY = false) => {
+      const bokeh = Math.random() < 0.22;
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12,
+        radius: bokeh ? 3.2 + Math.random() * 2.5 : 1.1 + Math.random() * 2.1,
+        speedY: bokeh ? 0.35 + Math.random() * 0.55 : 0.6 + Math.random() * 1.2,
+        swayAmp: 0.25 + Math.random() * 0.7,
+        swayFreq: 0.008 + Math.random() * 0.015,
+        phase: Math.random() * Math.PI * 2,
+        opacity: bokeh ? 0.14 + Math.random() * 0.18 : 0.35 + Math.random() * 0.5,
+        bokeh,
+      };
+    };
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -38,7 +42,7 @@ export default function Snowfall() {
     };
 
     resize();
-    const flakeCount = Math.min(75, Math.max(35, Math.floor((width * height) / 22000)));
+    const flakeCount = Math.min(85, Math.max(40, Math.floor((width * height) / 19000)));
     const flakes = Array.from({ length: flakeCount }, () => createFlake(true));
 
     const draw = () => {
@@ -50,17 +54,26 @@ export default function Snowfall() {
           flake.phase += flake.swayFreq;
           flake.x += Math.sin(flake.phase) * flake.swayAmp;
 
-          if (flake.y > height + 10) {
-            flake.y = -10;
+          if (flake.y > height + 12) {
+            flake.y = -12;
             flake.x = Math.random() * width;
           }
-          if (flake.x > width + 10) flake.x = -10;
-          else if (flake.x < -10) flake.x = width + 10;
+          if (flake.x > width + 12) flake.x = -12;
+          else if (flake.x < -12) flake.x = width + 12;
         }
 
         ctx.beginPath();
-        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 248, 240, ${flake.opacity})`;
+        if (flake.bokeh) {
+          const r = flake.radius * 1.8;
+          const glow = ctx.createRadialGradient(flake.x, flake.y, 0, flake.x, flake.y, r);
+          glow.addColorStop(0, `rgba(255, 255, 255, ${flake.opacity})`);
+          glow.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = glow;
+          ctx.arc(flake.x, flake.y, r, 0, Math.PI * 2);
+        } else {
+          ctx.fillStyle = `rgba(255, 255, 255, ${flake.opacity})`;
+          ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+        }
         ctx.fill();
       }
 

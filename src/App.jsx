@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
+import HolidayLights from "./components/HolidayLights.jsx";
 import PlayerBar from "./components/PlayerBar.jsx";
 import Snowfall from "./components/Snowfall.jsx";
 import Home from "./pages/Home.jsx";
@@ -44,6 +45,7 @@ export default function App() {
     <div className={player.current ? "app has-player" : "app"}>
       <Snowfall />
       <Navbar />
+      <HolidayLights />
       <main className="main">
         <Routes>
           <Route path="/" element={<Home {...shared} />} />
